@@ -7,7 +7,7 @@ export const adminRouter = Router();
 
 adminRouter.post("/element", adminMiddleware, async (req, res) => {
   const parsedData = createElementSchema.safeParse(req.body)
-  if (!parsedData) {
+  if (!parsedData.success) {
     res.status(400).json({
       message: "Validation failed"
     })
@@ -16,8 +16,8 @@ adminRouter.post("/element", adminMiddleware, async (req, res) => {
 
   const element = await client.element.create({
     data: {
-      width: parseInt(parsedData.data.width),
-      height: parseInt(parsedData.data.height),
+      width: parsedData.data.width,
+      height: parsedData.data.height,
       static: parsedData.data.static,
       imageUrl: parsedData.data.imageUrl
     }
@@ -29,7 +29,7 @@ adminRouter.post("/element", adminMiddleware, async (req, res) => {
 
 adminRouter.put("/element/:elementId", adminMiddleware, async (req, res) => {
   const parsedData = updateElementSchema.safeParse(req.body)
-  if (!parsedData) {
+  if (!parsedData.success) {
     res.status(400).json({
       message: "Validation failed"
     })
@@ -49,7 +49,7 @@ adminRouter.put("/element/:elementId", adminMiddleware, async (req, res) => {
 
 adminRouter.post("/avatar", adminMiddleware, async (req, res) => {
   const parsedData = createAvatarSchema.safeParse(req.body)
-  if (!parsedData) {
+  if (!parsedData.success) {
     res.status(400).json({
       message: "Validation failed"
     })
@@ -63,7 +63,7 @@ adminRouter.post("/avatar", adminMiddleware, async (req, res) => {
     }
   })
   res.json({
-    id: avatar.id
+    avatarId: avatar.id
   })
 })
 
@@ -94,7 +94,7 @@ adminRouter.post("/map", adminMiddleware, async (req, res) => {
   res.json({
     id: mapCreation.id
   })
-}
+})
 
 
 

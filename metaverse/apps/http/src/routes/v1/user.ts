@@ -7,27 +7,30 @@ export const userRouter = Router();
 
 userRouter.post("/metadata", userMiddleware, async (req, res) => {
   const parsedData = updateMetadataSchema.safeParse(req.body)
-  if (!parsedData) {
+  if (!parsedData.success) {
     res.status(400).json({ message: "Validation failed" })
     return
   }
-  await client.user.update({
-    where: {
-      id: req.userId
-    },
-    data: {
-      avatarId: parsedData.data.avatarId
-    }
-  })
-  res.json({
-    message: "Metadata updated"
-  })
-
+  try {
+    await client.user.update({
+      where: {
+        id: req.userId
+      },
+      data: {
+        avatarId: parsedData.data.avatarId
+      }
+    })
+    res.json({
+      message: "Metadata updated"
+    })
+  } catch (e) {
+    res.status(400).json({ message: "Internal error" })
+  }
 })
 
 userRouter.get("/metadata/bulk", async (req, res) => {
   const userIdString = (req.query.ids ?? "[]") as string;
-  const userIds = (userIdString).slice(1, userIdString?.length - 2).split(",")
+  const userIds = userIdString.slice(1, userIdString.length - 1).split(",").filter(Boolean);
 
   const metadata = await client.user.findMany({
     where: {

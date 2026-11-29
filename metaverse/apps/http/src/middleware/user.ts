@@ -3,11 +3,11 @@ import { JWT_PASSWORD } from "../config"
 import { NextFunction, Request, Response } from "express"
 
 export const userMiddleware = (req: Request, res: Response, next: NextFunction) => {
-  const header = res.header["authorizaton"]
+  const header = req.headers["authorization"]
   const token = header?.split(" ")[1]
 
   if (!token) {
-    res.json({ message: "Unauthorizeed" })
+    res.status(403).json({ message: "Unauthorized" })
     return
   }
 
@@ -16,7 +16,7 @@ export const userMiddleware = (req: Request, res: Response, next: NextFunction) 
     req.userId = decoded.userId;
     next()
   } catch (e) {
-    res.status(401).json({ message: "Unauthorizeed" })
+    res.status(401).json({ message: "Unauthorized" })
     return
   }
 }

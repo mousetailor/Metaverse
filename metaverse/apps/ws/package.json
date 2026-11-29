@@ -1,0 +1,18 @@
+{
+  "name": "ws",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "build": "esbuild src/index.ts --bundle --platform=node --format=esm --outfile=dist/index.mjs --tsconfig=tsconfig.json --external:pg-native --banner:js=\"import {createRequire} from 'module';const require=createRequire(import.meta.url);\"",
+    "start": "node --env-file=../../packages/db/.env dist/index.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@types/ws": "^8.18.2",
+    "ws": "^8.23.1"
+  }
+}
